@@ -1,0 +1,1560 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🇰🇷 松河韩语学习中心</title>
+<style>
+  :root {
+    --primary: #5B5EA6;
+    --primary-light: #9B9ECE;
+    --accent: #E8636F;
+    --accent-light: #F4A5AB;
+    --bg: #F8F7FF;
+    --card: #FFFFFF;
+    --text: #2D2D3F;
+    --text-light: #6B6B80;
+    --border: #E8E8F0;
+    --success: #4CAF50;
+    --success-light: #E8F5E9;
+    --week1: #FF6B6B;
+    --week2: #4ECDC4;
+    --week3: #FFD93D;
+    --week4: #6C5CE7;
+    --shadow: 0 2px 12px rgba(91,94,166,0.08);
+    --shadow-hover: 0 6px 24px rgba(91,94,166,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* ========== Header ========== */
+  .header {
+    background: linear-gradient(135deg, #5B5EA6 0%, #9B59B6 50%, #E8636F 100%);
+    color: white;
+    padding: 40px 24px 30px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+    animation: shimmer 8s ease-in-out infinite;
+  }
+  @keyframes shimmer {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(10%, 10%); }
+  }
+  .header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    position: relative;
+  }
+  .header p {
+    font-size: 14px;
+    opacity: 0.9;
+    position: relative;
+  }
+  .header .songha-info {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(10px);
+    padding: 8px 16px;
+    border-radius: 20px;
+    margin-top: 12px;
+    font-size: 13px;
+    position: relative;
+  }
+
+  /* ========== Progress Bar ========== */
+  .progress-section {
+    background: var(--card);
+    margin: -16px 16px 16px;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    position: relative;
+    z-index: 1;
+  }
+  .progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .progress-header h3 { font-size: 15px; color: var(--text); }
+  .progress-header span { font-size: 13px; color: var(--primary); font-weight: 600; }
+  .progress-bar {
+    height: 8px;
+    background: var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    border-radius: 4px;
+    transition: width 0.6s ease;
+  }
+  .week-dots {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+    padding: 0 4px;
+  }
+  .week-dot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+  }
+  .week-dot .dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-light);
+    transition: all 0.3s;
+  }
+  .week-dot.active .dot {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: white;
+  }
+  .week-dot.completed .dot {
+    border-color: var(--success);
+    background: var(--success);
+    color: white;
+  }
+  .week-dot span:last-child {
+    font-size: 11px;
+    color: var(--text-light);
+  }
+
+  /* ========== Tab Navigation ========== */
+  .tab-nav {
+    display: flex;
+    gap: 4px;
+    padding: 0 16px;
+    margin-bottom: 16px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .tab-nav::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex-shrink: 0;
+    padding: 10px 18px;
+    border: none;
+    background: var(--card);
+    color: var(--text-light);
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: var(--shadow);
+  }
+  .tab-btn:hover { color: var(--primary); }
+  .tab-btn.active {
+    background: var(--primary);
+    color: white;
+    box-shadow: 0 4px 12px rgba(91,94,166,0.3);
+  }
+
+  /* ========== Content Area ========== */
+  .content { padding: 0 16px 32px; }
+  .tab-content { display: none; animation: fadeIn 0.4s ease; }
+  .tab-content.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ========== Cards ========== */
+  .card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    transition: box-shadow 0.3s;
+  }
+  .card:hover { box-shadow: var(--shadow-hover); }
+  .card h3 {
+    font-size: 16px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card h4 {
+    font-size: 14px;
+    color: var(--primary);
+    margin: 16px 0 8px;
+  }
+
+  /* Week badge */
+  .week-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: white;
+  }
+  .week-badge.w1 { background: var(--week1); }
+  .week-badge.w2 { background: var(--week2); }
+  .week-badge.w3 { background: var(--week3); color: #333; }
+  .week-badge.w4 { background: var(--week4); }
+
+  /* ========== Day Task Grid ========== */
+  .day-grid {
+    display: grid;
+    gap: 10px;
+  }
+  .day-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px;
+    border-radius: 12px;
+    background: var(--bg);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .day-item:hover { background: #EDEDF8; }
+  .day-item.checked { opacity: 0.6; }
+  .day-item.checked .day-label { text-decoration: line-through; }
+  .day-check {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+    transition: all 0.2s;
+  }
+  .day-item.checked .day-check {
+    border-color: var(--success);
+    background: var(--success);
+  }
+  .day-item.checked .day-check::after {
+    content: '✓';
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .day-num {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--primary);
+    background: rgba(91,94,166,0.1);
+    padding: 2px 8px;
+    border-radius: 8px;
+    white-space: nowrap;
+  }
+  .day-content { flex: 1; }
+  .day-label { font-size: 14px; font-weight: 500; }
+  .day-desc { font-size: 12px; color: var(--text-light); margin-top: 2px; }
+
+  /* ========== Link Cards ========== */
+  .link-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 12px;
+  }
+  .link-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    background: var(--bg);
+    border-radius: 12px;
+    text-decoration: none;
+    color: var(--text);
+    transition: all 0.2s;
+    border: 1px solid transparent;
+  }
+  .link-card:hover {
+    border-color: var(--primary-light);
+    background: #EDEDF8;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+  }
+  .link-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .link-icon.bili { background: #FFF0F0; }
+  .link-icon.iqiyi { background: #E8F8E8; }
+  .link-icon.other { background: #F0F0FF; }
+  .link-card .link-title { font-size: 13px; font-weight: 500; line-height: 1.4; }
+  .link-card .link-platform { font-size: 11px; color: var(--text-light); margin-top: 2px; }
+  .link-card .link-views { font-size: 11px; color: var(--accent); font-weight: 600; }
+
+  /* ========== Vocab / Sentence Tables ========== */
+  .vocab-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  .vocab-table th {
+    background: var(--bg);
+    padding: 10px 12px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 12px;
+    color: var(--text-light);
+    border-bottom: 1px solid var(--border);
+  }
+  .vocab-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .vocab-table tr:hover { background: var(--bg); }
+  .korean-text {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--primary);
+  }
+
+  /* ========== Sentence Cards ========== */
+  .sentence-card {
+    padding: 14px;
+    background: var(--bg);
+    border-radius: 12px;
+    margin-bottom: 8px;
+    border-left: 3px solid var(--primary);
+  }
+  .sentence-kr {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--primary);
+    margin-bottom: 4px;
+  }
+  .sentence-cn {
+    font-size: 13px;
+    color: var(--text-light);
+  }
+  .sentence-tag {
+    display: inline-block;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 8px;
+    background: rgba(91,94,166,0.1);
+    color: var(--primary);
+    margin-top: 6px;
+  }
+
+  /* ========== Section Titles ========== */
+  .section-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 24px 0 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-title:first-child { margin-top: 0; }
+
+  .sub-title {
+    font-size: 15px;
+    font-weight: 600;
+    margin: 16px 0 10px;
+    color: var(--text);
+  }
+
+  /* ========== Tips ========== */
+  .tip-box {
+    background: linear-gradient(135deg, #FFF8E1, #FFF3E0);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 12px;
+    border-left: 3px solid #FFB74D;
+  }
+  .tip-box.purple {
+    background: linear-gradient(135deg, #F3E5F5, #EDE7F6);
+    border-left-color: var(--primary);
+  }
+  .tip-box.green {
+    background: linear-gradient(135deg, #E8F5E9, #F1F8E9);
+    border-left-color: var(--success);
+  }
+  .tip-box h4 { font-size: 14px; margin-bottom: 6px; }
+  .tip-box p, .tip-box li { font-size: 13px; color: var(--text-light); }
+  .tip-box ul { padding-left: 18px; }
+  .tip-box li { margin-bottom: 4px; }
+
+  /* ========== Weekend Layout ========== */
+  .weekend-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  @media (max-width: 700px) {
+    .weekend-split { grid-template-columns: 1fr; }
+  }
+
+  /* ========== App Recommendation ========== */
+  .app-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 10px;
+  }
+  .app-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px 12px;
+    background: var(--bg);
+    border-radius: 12px;
+    text-align: center;
+  }
+  .app-item .app-icon { font-size: 28px; margin-bottom: 8px; }
+  .app-item .app-name { font-size: 13px; font-weight: 600; }
+  .app-item .app-desc { font-size: 11px; color: var(--text-light); margin-top: 4px; }
+
+  /* ========== Checklist ========== */
+  .checklist-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    user-select: none;
+  }
+  .checklist-item:last-child { border-bottom: none; }
+  .checklist-item input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--primary);
+    cursor: pointer;
+  }
+  .checklist-item label { font-size: 14px; cursor: pointer; }
+  .checklist-item.done label { text-decoration: line-through; color: var(--text-light); }
+
+  /* ========== Quick Access FAB ========== */
+  .fab {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: white;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(91,94,166,0.3);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s;
+  }
+  .fab:hover { transform: scale(1.1); }
+
+  /* ========== Today highlight ========== */
+  .today-banner {
+    background: linear-gradient(135deg, var(--primary), #9B59B6);
+    color: white;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 16px;
+    text-align: center;
+  }
+  .today-banner h3 { font-size: 16px; margin-bottom: 4px; }
+  .today-banner p { font-size: 13px; opacity: 0.9; }
+  .today-banner .today-task {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 8px 20px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  /* ========== Responsive ========== */
+  @media (max-width: 500px) {
+    .header { padding: 30px 16px 24px; }
+    .header h1 { font-size: 22px; }
+    .link-grid { grid-template-columns: 1fr; }
+    .app-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* Smooth scroll */
+  html { scroll-behavior: smooth; }
+</style>
+</head>
+<body>
+
+<!-- ========== HEADER ========== -->
+<div class="header">
+  <h1>🇰🇷 松河韩语学习中心</h1>
+  <p>一个月从零基础到 Fanmeeting 听懂松河说的话</p>
+  <div class="songha-info">
+    <span>이송하 · SMTR25 · 왕 에이스</span>
+  </div>
+</div>
+
+<!-- ========== PROGRESS ========== -->
+<div class="progress-section">
+  <div class="progress-header">
+    <h3>📈 学习进度</h3>
+    <span id="progressText">0 / 30 天</span>
+  </div>
+  <div class="progress-bar">
+    <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+  </div>
+  <div class="week-dots">
+    <div class="week-dot active" onclick="switchWeek(1)">
+      <div class="dot">1</div>
+      <span>四十音</span>
+    </div>
+    <div class="week-dot" onclick="switchWeek(2)">
+      <div class="dot">2</div>
+      <span>词汇</span>
+    </div>
+    <div class="week-dot" onclick="switchWeek(3)">
+      <div class="dot">3</div>
+      <span>语法</span>
+    </div>
+    <div class="week-dot" onclick="switchWeek(4)">
+      <div class="dot">4</div>
+      <span>实战</span>
+    </div>
+  </div>
+</div>
+
+<!-- ========== TAB NAV ========== -->
+<div class="tab-nav">
+  <button class="tab-btn active" onclick="switchTab('today',this)">📍 今日任务</button>
+  <button class="tab-btn" onclick="switchTab('plan',this)">📅 每周计划</button>
+  <button class="tab-btn" onclick="switchTab('materials',this)">🔗 素材中心</button>
+  <button class="tab-btn" onclick="switchTab('vocab',this)">📖 词汇句型</button>
+  <button class="tab-btn" onclick="switchTab('tools',this)">🛠 工具推荐</button>
+</div>
+
+<!-- ========== CONTENT ========== -->
+<div class="content">
+
+<!-- ===== TODAY TAB ===== -->
+<div class="tab-content active" id="tab-today">
+  <div class="today-banner">
+    <h3>Day 1 · 第一周 · 四十音入门</h3>
+    <p>从松河的名字开始，学会 6 个基本元音</p>
+    <div class="today-task">🎯 学会拼读 이송하 中的 ㅗ 和 ㅏ</div>
+  </div>
+
+  <div class="card">
+    <h3>📝 今日通勤任务（10分钟）</h3>
+    <div class="day-grid">
+      <div class="day-item" onclick="toggleCheck(this)">
+        <div class="day-check"></div>
+        <div class="day-content">
+          <div class="day-label">学习 6 个基本元音：ㅏ ㅓ ㅗ ㅜ ㅡ ㅣ</div>
+          <div class="day-desc">用 Duolingo 或鹿老师说外语 APP 学习</div>
+        </div>
+      </div>
+      <div class="day-item" onclick="toggleCheck(this)">
+        <div class="day-check"></div>
+        <div class="day-content">
+          <div class="day-label">重点记住 ㅗ(o) 和 ㅏ(a)</div>
+          <div class="day-desc">송하（松河）里就有这两个元音！</div>
+        </div>
+      </div>
+      <div class="day-item" onclick="toggleCheck(this)">
+        <div class="day-check"></div>
+        <div class="day-content">
+          <div class="day-label">试着念出 "하"（ha）的发音</div>
+          <div class="day-desc">松河名字的最后一个字</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip-box purple">
+    <h4>💡 明天预告 · Day 2</h4>
+    <p>复合元音 ㅐㅔㅘ 等 — 记住 ㅔ 的发音，以后听松河说 "네"（嗯/是的）会用到</p>
+  </div>
+</div>
+
+<!-- ===== PLAN TAB ===== -->
+<div class="tab-content" id="tab-plan">
+
+  <!-- Week 1 -->
+  <div class="section-title"><span class="week-badge w1">第1周</span> 四十音入门 · 从松河名字开始</div>
+  
+  <div class="card">
+    <h3>📱 工作日通勤（每天10分钟）</h3>
+    <div class="day-grid">
+      <div class="day-item" onclick="toggleCheck(this)">
+        <div class="day-check"></div>
+        <div class="day-content">
+          <span class="day-num">Day 1</span>
+          <div class="day-label">基本元音 ㅏㅓㅗㅜㅡㅣ</div>
+          <div class="day-desc">重点：ㅗ(o) 和 ㅏ(a) — 송하 里就有！</div>
+        </div>
+      </div>
+      <div class="day-item" onclick="toggleCheck(this)">
+        <div class="day-check"></div>
+        <div class="day-content">
+          <span class="day-num">Day 2</span>
+          <div class="day-label">复合元音 ㅐㅔㅘㅙㅚㅝㅞㅟㅢ</div>
+          <div class="day-desc">记住 ㅔ — 松河说 "네"（嗯/是的）时会用</div>
+        </div>
+      </div>
+      <div class="day-item" onclick="toggleCheck(this)">
+        <div class="day-check"></div>
+        <div class="day-content">
+          <span class="day-num">Day 3</span>
+          <div class="day-label">辅音（松音）ㄱㄴㄷㄹㅁㅂㅅㅇㅈ</div>
+          <div class="day-desc">이(ㅇ+ㅣ) 송(ㅅ+ㅗ+ㅇ) 하(ㅎ+ㅏ)</div>
+        </div>
+      </div>
+      <div class="day-item" onclick="toggleCheck(this)">
+        <div class="day-check"></div>
+        <div class="day-content">
+          <span class="day-num">Day 4</span>
+          <div class="day-label">辅音（紧音）ㄲㄸㅃㅆㅉ</div>
+          <div class="day-desc">试着念 빠르다（快）— 看松河跳舞时弹幕常说的</div>
+        </div>
+      </div>
+      <div class="day-item" onclick="toggleCheck(this)">
+        <div class="day-check"></div>
+        <div class="day-content">
+          <span class="day-num">Day 5</span>
+          <div class="day-label">辅音（送气音）ㅊㅋㅌㅍㅎ</div>
+          <div class="day-desc">重点记 ㅎ — 송하 的 하 就是 ㅎ+ㅏ！</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🎬 周末素材安排</h3>
+    <div class="weekend-split">
+      <div>
+        <h4>周六 · 综艺沉浸日</h4>
+        <p style="font-size:13px;color:var(--text-light);margin-bottom:8px">看《请回答 High School》E01 + 松河直拍</p>
+        <div class="day-item" onclick="toggleCheck(this)" style="margin-bottom:6px">
+          <div class="day-check"></div>
+          <div class="day-content"><div class="day-label">中字看完一集团综</div></div>
+        </div>
+        <div class="day-item" onclick="toggleCheck(this)" style="margin-bottom:6px">
+          <div class="day-check"></div>
+          <div class="day-content"><div class="day-label">标记松河说话片段回看</div></div>
+        </div>
+        <div class="day-item" onclick="toggleCheck(this)">
+          <div class="day-check"></div>
+          <div class="day-content"><div class="day-label">看 3 个松河直拍</div></div>
+        </div>
+      </div>
+      <div>
+        <h4>周日 · 复习日</h4>
+        <p style="font-size:13px;color:var(--text-light);margin-bottom:8px">拼写练习 + 歌词认字 + 做闪卡</p>
+        <div class="day-item" onclick="toggleCheck(this)" style="margin-bottom:6px">
+          <div class="day-check"></div>
+          <div class="day-content"><div class="day-label">拼写 이송하 에이스 송하</div></div>
+        </div>
+        <div class="day-item" onclick="toggleCheck(this)" style="margin-bottom:6px">
+          <div class="day-check"></div>
+          <div class="day-content"><div class="day-label">EXO 咆哮歌词认字</div></div>
+        </div>
+        <div class="day-item" onclick="toggleCheck(this)">
+          <div class="day-check"></div>
+          <div class="day-content"><div class="day-label">做 Anki 闪卡</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Week 2 -->
+  <div class="section-title"><span class="week-badge w2">第2周</span> 四十音毕业 + 收音 + 追星核心词汇</div>
+  
+  <div class="card">
+    <h3>📱 工作日通勤（每天10分钟）</h3>
+    <div class="day-grid">
+      <div class="day-item" onclick="toggleCheck(this)">
+        <div class="day-check"></div>
+        <div class="day-content">
+          <span class="day-num">Day 8</span>
+          <div class="day-label">收音（받침）规则总览</div>
+          <div class="day-desc">7个代表收音：ㄱㄴㄷㄹㅁㅂㅇ。松河的 송 就有收音 ㅇ！</div>
+        </div>
+      </div>
+      <div class="day-item" onclick="toggleCheck(this)">
+        <div class="day-check"></div>
+        <div class="day-content">
+          <span class="day-num">Day 9</span>
+          <div class="day-label">收音练习 + 连音规则</div>
+          <div class="day-desc">한국어 → 한구거。练习：팬미팅 → "paen-mi-ting"</div>
+        </div>
+      </div>
+      <div class="day-item" onclick="toggleCheck(this)">
+        <div class="day-check"></div>
+        <div class="day-content">
+          <span class="day-num">Day 10</span>
+          <div class="day-label">Fanmeeting 词汇①</div>
+          <div class="day-desc">안녕하세요 감사합니다 사랑해요 보고 싶었어요 오빠</div>
+        </div>
+      </div>
+      <div class="day-item" onclick="toggleCheck(this)">
+        <div class="day-check"></div>
+        <div class="day-content">
+          <span class="day-num">Day 11</span>
+          <div class="day-label">Fanmeeting 词汇②</div>
+          <div class="day-desc">팬미팅 응원 노래 무대 멋있다</div>
+        </div>
+      </div>
+      <div class="day-item" onclick="toggleCheck(this)">
+        <div class="day-check"></div>
+        <div class="day-content">
+          <span class="day-num">Day 12</span>
+          <div class="day-label">Fanmeeting 词汇③</div>
+          <div class="day-desc">행복하다 건강하다 화이팅 최고 좋아해요</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🎬 周末素材安排</h3>
+    <div class="weekend-split">
+      <div>
+        <h4>周六 · 韩综沉浸日</h4>
+        <p style="font-size:13px;color:var(--text-light);margin-bottom:8px">超人回来了 / 我独自生活 + 松河 SMTOWN 舞台</p>
+        <div class="day-item" onclick="toggleCheck(this)" style="margin-bottom:6px">
+          <div class="day-check"></div>
+          <div class="day-content"><div class="day-label">看一期日常韩综</div></div>
+        </div>
+        <div class="day-item" onclick="toggleCheck(this)">
+          <div class="day-check"></div>
+          <div class="day-content"><div class="day-label">看松河 SMTOWN 舞台直拍</div></div>
+        </div>
+      </div>
+      <div>
+        <h4>周日 · 词汇整理日</h4>
+        <p style="font-size:13px;color:var(--text-light);margin-bottom:8px">Weverse 阅读 + 词汇整理 + 歌词进阶</p>
+        <div class="day-item" onclick="toggleCheck(this)" style="margin-bottom:6px">
+          <div class="day-check"></div>
+          <div class="day-content"><div class="day-label">读松河社交平台韩文</div></div>
+        </div>
+        <div class="day-item" onclick="toggleCheck(this)">
+          <div class="day-check"></div>
+          <div class="day-content"><div class="day-label">整理 40 个词汇到单词本</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Week 3 -->
+  <div class="section-title"><span class="week-badge w3">第3周</span> 基础语法 + 对松河说的 Fanmeeting 句子</div>
+  
+  <div class="card">
+    <h3>📱 工作日通勤（每天10分钟）</h3>
+    <div class="day-grid">
+      <div class="day-item" onclick="toggleCheck(this)">
+        <div class="day-check"></div>
+        <div class="day-content">
+          <span class="day-num">Day 15</span>
+          <div class="day-label">语法①：이에요/예요（是…）</div>
+          <div class="day-desc">송하 오빠는 에이스예요 = 松河哥哥是ACE</div>
+        </div>
+      </div>
+      <div class="day-item" onclick="toggleCheck(this)">
+        <div class="day-check"></div>
+        <div class="day-content">
+          <span class="day-num">Day 16</span>
+          <div class="day-label">语法②：～하고 싶어요（想要…）</div>
+          <div class="day-desc">만나고 싶었어요 = 想见你了</div>
+        </div>
+      </div>
+      <div class="day-item" onclick="toggleCheck(this)">
+        <div class="day-check"></div>
+        <div class="day-content">
+          <span class="day-num">Day 17</span>
+          <div class="day-label">语法③：～해 주세요（请…）</div>
+          <div class="day-desc">사인해 주세요 = 请签名（FM必备！）</div>
+        </div>
+      </div>
+      <div class="day-item" onclick="toggleCheck(this)">
+        <div class="day-check"></div>
+        <div class="day-content">
+          <span class="day-num">Day 18</span>
+          <div class="day-label">语法④：～(으)ㄹ 거예요（将要…）</div>
+          <div class="day-desc">항상 응원할 거예요 = 会一直应援的</div>
+        </div>
+      </div>
+      <div class="day-item" onclick="toggleCheck(this)">
+        <div class="day-check"></div>
+        <div class="day-content">
+          <span class="day-num">Day 19</span>
+          <div class="day-label">Fanmeeting 整句跟读</div>
+          <div class="day-desc">播放松河发言片段，跟读语气和表达</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🎬 周末素材安排</h3>
+    <div class="weekend-split">
+      <div>
+        <h4>周六 · 语法猎人日</h4>
+        <p style="font-size:13px;color:var(--text-light);margin-bottom:8px">请回答 High School E03-04 + Running Man</p>
+        <div class="day-item" onclick="toggleCheck(this)" style="margin-bottom:6px">
+          <div class="day-check"></div>
+          <div class="day-content"><div class="day-label">看团综找语法结构</div></div>
+        </div>
+        <div class="day-item" onclick="toggleCheck(this)">
+          <div class="day-check"></div>
+          <div class="day-content"><div class="day-label">看 Running Man / 新西游记</div></div>
+        </div>
+      </div>
+      <div>
+        <h4>周日 · 模拟 FM 日</h4>
+        <p style="font-size:13px;color:var(--text-light);margin-bottom:8px">看松河粉丝活动 + 出声对话练习</p>
+        <div class="day-item" onclick="toggleCheck(this)" style="margin-bottom:6px">
+          <div class="day-check"></div>
+          <div class="day-content"><div class="day-label">看松河粉丝见面视频</div></div>
+        </div>
+        <div class="day-item" onclick="toggleCheck(this)">
+          <div class="day-check"></div>
+          <div class="day-content"><div class="day-label">对着镜子说 12 句韩语</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Week 4 -->
+  <div class="section-title"><span class="week-badge w4">第4周</span> 实战冲刺 + 松河专属听力特训</div>
+  
+  <div class="card">
+    <h3>📱 工作日通勤（每天10分钟）</h3>
+    <div class="day-grid">
+      <div class="day-item" onclick="toggleCheck(this)">
+        <div class="day-check"></div>
+        <div class="day-content">
+          <span class="day-num">Day 22</span>
+          <div class="day-label">复习四十音 + 收音</div>
+          <div class="day-desc">闪卡快速测试，目标：看到韩文 3 秒内读出来</div>
+        </div>
+      </div>
+      <div class="day-item" onclick="toggleCheck(this)">
+        <div class="day-check"></div>
+        <div class="day-content">
+          <span class="day-num">Day 23</span>
+          <div class="day-label">复习全部词汇</div>
+          <div class="day-desc">用闪卡复习 40+ 核心词汇</div>
+        </div>
+      </div>
+      <div class="day-item" onclick="toggleCheck(this)">
+        <div class="day-check"></div>
+        <div class="day-content">
+          <span class="day-num">Day 24</span>
+          <div class="day-label">听力①：松河综艺片段</div>
+          <div class="day-desc">播放团综松河 cut，闭眼听，记下听到的词</div>
+        </div>
+      </div>
+      <div class="day-item" onclick="toggleCheck(this)">
+        <div class="day-check"></div>
+        <div class="day-content">
+          <span class="day-num">Day 25</span>
+          <div class="day-label">听力②：松河活动发言</div>
+          <div class="day-desc">找松河在 SMTOWN 上的发言，先盲听再对字幕</div>
+        </div>
+      </div>
+      <div class="day-item" onclick="toggleCheck(this)">
+        <div class="day-check"></div>
+        <div class="day-content">
+          <span class="day-num">Day 26</span>
+          <div class="day-label">综合复习：句型默写</div>
+          <div class="day-desc">把 12 个 FM 句型默写一遍，然后出声朗读</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🎬 周末素材安排</h3>
+    <div class="weekend-split">
+      <div>
+        <h4>周六 · FM 全真模拟日</h4>
+        <p style="font-size:13px;color:var(--text-light);margin-bottom:8px">请回答1988 三遍法 + SMTR25 完整活动</p>
+        <div class="day-item" onclick="toggleCheck(this)" style="margin-bottom:6px">
+          <div class="day-check"></div>
+          <div class="day-content"><div class="day-label">三遍法看请回答1988</div></div>
+        </div>
+        <div class="day-item" onclick="toggleCheck(this)">
+          <div class="day-check"></div>
+          <div class="day-content"><div class="day-label">松河发言片段三遍法</div></div>
+        </div>
+      </div>
+      <div>
+        <h4>周日 · 毕业典礼！</h4>
+        <p style="font-size:13px;color:var(--text-light);margin-bottom:8px">毕业检测 + 咆哮跟唱 + 奖励自己</p>
+        <div class="day-item" onclick="toggleCheck(this)" style="margin-bottom:6px">
+          <div class="day-check"></div>
+          <div class="day-content"><div class="day-label">完成毕业检测</div></div>
+        </div>
+        <div class="day-item" onclick="toggleCheck(this)" style="margin-bottom:6px">
+          <div class="day-check"></div>
+          <div class="day-content"><div class="day-label">跟唱咆哮副歌</div></div>
+        </div>
+        <div class="day-item" onclick="toggleCheck(this)">
+          <div class="day-check"></div>
+          <div class="day-content"><div class="day-label">🎁 奖励自己！</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Graduation Checklist -->
+  <div class="card">
+    <h3>🎓 毕业检测清单</h3>
+    <div class="checklist-item" onclick="toggleChecklist(this)">
+      <input type="checkbox">
+      <label>能流畅读出 이송하、SMTR25 所有成员韩文名</label>
+    </div>
+    <div class="checklist-item" onclick="toggleChecklist(this)">
+      <input type="checkbox">
+      <label>四十音全部认读，看到韩文能发音</label>
+    </div>
+    <div class="checklist-item" onclick="toggleChecklist(this)">
+      <input type="checkbox">
+      <label>40+ 核心词汇听到能反应出意思</label>
+    </div>
+    <div class="checklist-item" onclick="toggleChecklist(this)">
+      <input type="checkbox">
+      <label>12 个 Fanmeeting 句型能脱口而出</label>
+    </div>
+    <div class="checklist-item" onclick="toggleChecklist(this)">
+      <input type="checkbox">
+      <label>看松河说话时能抓住关键词</label>
+    </div>
+    <div class="checklist-item" onclick="toggleChecklist(this)">
+      <input type="checkbox">
+      <label>基础语法结构能辨认</label>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MATERIALS TAB ===== -->
+<div class="tab-content" id="tab-materials">
+  
+  <div class="section-title">🎤 韩团 Fanmeeting 素材 · 学韩语最佳场景</div>
+  <div class="tip-box purple" style="margin-bottom:16px">
+    <h4>💡 为什么看 Fanmeeting 学韩语？</h4>
+    <p>FM 里偶像和粉丝直接对话，语速慢、句式简单、感情真挚，是初学者最好的听力素材。比直拍有用 100 倍！</p>
+  </div>
+
+  <div class="sub-title">🌟 RIIZE Fanmeeting</div>
+  <div class="link-grid">
+    <a class="link-card" href="https://www.bilibili.com/video/BV1WH4y1c7ki" target="_blank">
+      <div class="link-icon bili">🎤</div>
+      <div>
+        <div class="link-title">RIIZE《Love 119》粉丝见面会舞台 超清中字</div>
+        <div class="link-platform">B站 · 有中字，适合跟读</div>
+        <div class="link-views">🎯 听力练习推荐</div>
+      </div>
+    </a>
+    <a class="link-card" href="https://www.bilibili.com/video/BV1c14y1r7e2" target="_blank">
+      <div class="link-icon bili">🎤</div>
+      <div>
+        <div class="link-title">RIIZE 出道 MINI 粉丝见面会 全场</div>
+        <div class="link-platform">B站 · 230909 音中 完整版</div>
+        <div class="link-views">🎯 看偶像和粉丝互动</div>
+      </div>
+    </a>
+    <a class="link-card" href="https://www.bilibili.com/video/BV1MUhLz9Ekz" target="_blank">
+      <div class="link-icon bili">🎤</div>
+      <div>
+        <div class="link-title">RIIZE KCON LA 2025 红毯+Meet & Greet</div>
+        <div class="link-platform">B站 · 见面会实况</div>
+        <div class="link-views">🔥 互动韩语满满</div>
+      </div>
+    </a>
+    <a class="link-card" href="https://space.bilibili.com/3537106035018583" target="_blank">
+      <div class="link-icon bili">🌐</div>
+      <div>
+        <div class="link-title">RIIZE B站官方账号</div>
+        <div class="link-platform">关注获取最新 FM 物料</div>
+        <div class="link-views">官方发布</div>
+      </div>
+    </a>
+  </div>
+
+  <div class="sub-title" style="margin-top:20px">💙 Super Junior Fanmeeting</div>
+  <div class="link-grid">
+    <a class="link-card" href="https://www.bilibili.com/video/BV1uQ4y1T7Qm" target="_blank">
+      <div class="link-icon bili">🎤</div>
+      <div>
+        <div class="link-title">Super Junior 日本粉丝见面会「SJ SCHOOL」全场中字</div>
+        <div class="link-platform">B站 · 2019年 高清版+花絮</div>
+        <div class="link-views">🎯 SJ 大秀中文+韩语互动</div>
+      </div>
+    </a>
+    <a class="link-card" href="https://www.bilibili.com/video/BV1uuwmzzE1B" target="_blank">
+      <div class="link-icon bili">🎤</div>
+      <div>
+        <div class="link-title">Super Junior 20周年纪念 海报 & VCR</div>
+        <div class="link-platform">B站 · 宝蓝色已覆盖全世界</div>
+        <div class="link-views">💙 20年经典韩语发言</div>
+      </div>
+    </a>
+    <a class="link-card" href="https://www.bilibili.com/video/BV1raw4zAE8a" target="_blank">
+      <div class="link-icon bili">🎤</div>
+      <div>
+        <div class="link-title">2025 EXO FANMEETING 'EXO'verse' Recap</div>
+        <div class="link-platform">B站 · SM前辈团 FM 参考</div>
+        <div class="link-views">🎯 FM 韩语表达范本</div>
+      </div>
+    </a>
+    <a class="link-card" href="https://www.klook.com/zh-CN/activity/121954-super-junior-fan-meeting-tour/" target="_blank">
+      <div class="link-icon other">🌐</div>
+      <div>
+        <div class="link-title">Super Junior 粉丝见面会巡回活动</div>
+        <div class="link-platform">Klook · 了解 FM 流程和环节</div>
+        <div class="link-views">📋 FM 科普参考</div>
+      </div>
+    </a>
+  </div>
+
+  <div class="section-title">📺 团综 · 综艺</div>
+  <div class="link-grid">
+    <a class="link-card" href="https://www.bilibili.com/video/BV1cdwEz1ED9" target="_blank">
+      <div class="link-icon bili">📺</div>
+      <div>
+        <div class="link-title">《请回答 High School》E06预告</div>
+        <div class="link-platform">B站 · 每周五更新</div>
+      </div>
+    </a>
+    <a class="link-card" href="https://www.bilibili.com/video/BV1bycUz6EfY" target="_blank">
+      <div class="link-icon bili">📺</div>
+      <div>
+        <div class="link-title">《请回答 High School》E04花絮</div>
+        <div class="link-platform">B站 · BV1bycUz6EfY</div>
+      </div>
+    </a>
+    <a class="link-card" href="https://www.mnetplus.world/" target="_blank">
+      <div class="link-icon other">🌐</div>
+      <div>
+        <div class="link-title">Mnet Plus 官方平台</div>
+        <div class="link-platform">请回答 High School 官方源</div>
+      </div>
+    </a>
+    <a class="link-card" href="https://www.bilibili.com/video/BV1HrAjzgEb1" target="_blank">
+      <div class="link-icon bili">📺</div>
+      <div>
+        <div class="link-title">《超人回来了》最新中字</div>
+        <div class="link-platform">B站 · BV1HrAjzgEb1</div>
+      </div>
+    </a>
+    <a class="link-card" href="https://www.bilibili.com/video/BV1nHw3zREjb" target="_blank">
+      <div class="link-icon bili">📺</div>
+      <div>
+        <div class="link-title">《Running Man》E794 中字</div>
+        <div class="link-platform">B站 · BV1nHw3zREjb</div>
+      </div>
+    </a>
+    <a class="link-card" href="https://www.bilibili.com/bangumi/play/ep678447" target="_blank">
+      <div class="link-icon bili">📺</div>
+      <div>
+        <div class="link-title">《Running Man》正版合集</div>
+        <div class="link-platform">B站番剧页</div>
+      </div>
+    </a>
+    <a class="link-card" href="https://www.bilibili.com/video/BV1VJ41177bJ" target="_blank">
+      <div class="link-icon bili">📺</div>
+      <div>
+        <div class="link-title">《新西游记》第四季合集</div>
+        <div class="link-platform">B站 · BV1VJ41177bJ</div>
+      </div>
+    </a>
+    <a class="link-card" href="https://www.iqiyi.com/a_19rrhc0a4d.html" target="_blank">
+      <div class="link-icon iqiyi">📺</div>
+      <div>
+        <div class="link-title">《我独自生活》</div>
+        <div class="link-platform">爱奇艺正版</div>
+      </div>
+    </a>
+  </div>
+
+  <div class="section-title">🎬 韩剧</div>
+  <div class="link-grid">
+    <a class="link-card" href="https://www.bilibili.com/video/BV1y5wRzEEKR" target="_blank">
+      <div class="link-icon bili">🎬</div>
+      <div>
+        <div class="link-title">《请回答1988》全集</div>
+        <div class="link-platform">B站 · 公认#1韩语学习韩剧</div>
+      </div>
+    </a>
+    <a class="link-card" href="https://www.iqiyi.com/a_19rrhbhrod.html" target="_blank">
+      <div class="link-icon iqiyi">🎬</div>
+      <div>
+        <div class="link-title">《请回答1988》爱奇艺</div>
+        <div class="link-platform">爱奇艺正版</div>
+      </div>
+    </a>
+    <a class="link-card" href="https://www.bilibili.com/video/BV1DkQAYaEpB" target="_blank">
+      <div class="link-icon bili">🎬</div>
+      <div>
+        <div class="link-title">《请回答1988》十周年重聚</div>
+        <div class="link-platform">B站 · 特别篇</div>
+      </div>
+    </a>
+    <a class="link-card" href="https://www.hanju7.cc/hj/snxq1/" target="_blank">
+      <div class="link-icon other">🎬</div>
+      <div>
+        <div class="link-title">《社内相亲》</div>
+        <div class="link-platform">韩剧网 · 职场爱情</div>
+      </div>
+    </a>
+  </div>
+
+  <div class="tip-box" style="margin-top:20px">
+    <h4>⚠️ 温馨提示</h4>
+    <p>B站资源可能因版权变动下架，建议收藏后尽快观看。部分综艺在 Mnet Plus、Viu、爱奇艺 也有官方正版。</p>
+  </div>
+
+  <div class="section-title">📋 综艺韩剧完整推荐</div>
+
+  <div class="card">
+    <h3>综艺（适合初学者）</h3>
+    <table class="vocab-table">
+      <tr><th>节目</th><th>类型</th><th>难度</th><th>推荐理由</th></tr>
+      <tr><td>请回答 High School</td><td>团综</td><td>⭐⭐</td><td>松河在里面！最大动力</td></tr>
+      <tr><td>超人回来了</td><td>育儿</td><td>⭐</td><td>语速超慢，跟小孩一起学</td></tr>
+      <tr><td>我独自生活</td><td>生活观察</td><td>⭐⭐</td><td>日常独白，生活词汇丰富</td></tr>
+      <tr><td>Running Man</td><td>游戏竞技</td><td>⭐⭐</td><td>指令重复，感叹词多</td></tr>
+      <tr><td>新西游记</td><td>游戏旅行</td><td>⭐⭐</td><td>游戏简单搞笑，日常表达多</td></tr>
+      <tr><td>Heart Signal</td><td>恋爱推理</td><td>⭐⭐</td><td>语气温柔，句式简单</td></tr>
+      <tr><td>三时三餐</td><td>料理慢综艺</td><td>⭐</td><td>语速慢，吃吃喝喝学韩语</td></tr>
+      <tr><td>Begin Again</td><td>音乐旅行</td><td>⭐⭐</td><td>歌曲+简单对话</td></tr>
+      <tr><td>认识的哥哥</td><td>脱口秀</td><td>⭐⭐⭐</td><td>对话密集，适合进阶</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>韩剧（适合初学者）</h3>
+    <table class="vocab-table">
+      <tr><th>剧名</th><th>类型</th><th>难度</th><th>推荐理由</th></tr>
+      <tr><td>请回答1988</td><td>温情家庭</td><td>⭐⭐</td><td>公认#1！日常口语最多</td></tr>
+      <tr><td>二十五，二十一</td><td>青春成长</td><td>⭐⭐</td><td>台词清晰，校园场景多</td></tr>
+      <tr><td>社内相亲</td><td>职场爱情</td><td>⭐⭐</td><td>敬语/半语切换自然</td></tr>
+      <tr><td>金秘书为何那样</td><td>浪漫喜剧</td><td>⭐⭐</td><td>对话有趣，句型重复</td></tr>
+      <tr><td>举重妖精金福珠</td><td>校园爱情</td><td>⭐</td><td>语言简单，适合模仿</td></tr>
+      <tr><td>浪漫的体质</td><td>都市生活</td><td>⭐⭐</td><td>闺蜜日常，口语地道</td></tr>
+      <tr><td>海岸村恰恰恰</td><td>乡村爱情</td><td>⭐⭐</td><td>语速慢，台词温暖</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ===== VOCAB TAB ===== -->
+<div class="tab-content" id="tab-vocab">
+  
+  <div class="section-title">🌟 Fanmeeting 核心词汇</div>
+  
+  <div class="card">
+    <h3>第一批 · 必会问候</h3>
+    <table class="vocab-table">
+      <tr><th>韩语</th><th>发音</th><th>中文</th><th>场景</th></tr>
+      <tr><td class="korean-text">안녕하세요</td><td>an-nyeong-ha-se-yo</td><td>你好</td><td>见面问候</td></tr>
+      <tr><td class="korean-text">감사합니다</td><td>gam-sa-ham-ni-da</td><td>谢谢</td><td>随时</td></tr>
+      <tr><td class="korean-text">사랑해요</td><td>sa-rang-hae-yo</td><td>爱你</td><td>对松河说</td></tr>
+      <tr><td class="korean-text">보고 싶었어요</td><td>bo-go si-peoss-eo-yo</td><td>想你了</td><td>见面时</td></tr>
+      <tr><td class="korean-text">오빠</td><td>o-ppa</td><td>哥哥</td><td>称呼松河</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>第二批 · 追星核心</h3>
+    <table class="vocab-table">
+      <tr><th>韩语</th><th>发音</th><th>中文</th><th>场景</th></tr>
+      <tr><td class="korean-text">팬미팅</td><td>paen-mi-ting</td><td>Fanmeeting</td><td>活动名</td></tr>
+      <tr><td class="korean-text">응원</td><td>eung-won</td><td>应援</td><td>表达支持</td></tr>
+      <tr><td class="korean-text">노래</td><td>no-rae</td><td>歌曲</td><td>夸歌</td></tr>
+      <tr><td class="korean-text">무대</td><td>mu-dae</td><td>舞台</td><td>夸表演</td></tr>
+      <tr><td class="korean-text">멋있다</td><td>meot-it-da</td><td>帅气</td><td>夸松河</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>第三批 · 表达心意</h3>
+    <table class="vocab-table">
+      <tr><th>韩语</th><th>发音</th><th>中文</th><th>场景</th></tr>
+      <tr><td class="korean-text">행복하다</td><td>haeng-bok-ha-da</td><td>幸福</td><td>表达心情</td></tr>
+      <tr><td class="korean-text">건강하다</td><td>geon-gang-ha-da</td><td>健康</td><td>关心松河</td></tr>
+      <tr><td class="korean-text">화이팅</td><td>hwa-i-ting</td><td>加油</td><td>应援</td></tr>
+      <tr><td class="korean-text">최고</td><td>choe-go</td><td>最棒</td><td>夸松河</td></tr>
+      <tr><td class="korean-text">좋아해요</td><td>joa-hae-yo</td><td>喜欢你</td><td>对松河说</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🎤 饭圈专属词汇</h3>
+    <table class="vocab-table">
+      <tr><th>韩语</th><th>发音</th><th>中文</th><th>场景</th></tr>
+      <tr><td class="korean-text">직캠</td><td>jik-kaem</td><td>直拍</td><td>看松河舞台必用</td></tr>
+      <tr><td class="korean-text">에이스</td><td>e-i-seu</td><td>ACE</td><td>松河的定位</td></tr>
+      <tr><td class="korean-text">연습생</td><td>yeon-seup-saeng</td><td>练习生</td><td>SMTR25 身份</td></tr>
+      <tr><td class="korean-text">데뷔</td><td>de-bwi</td><td>出道</td><td>松河即将出道</td></tr>
+      <tr><td class="korean-text">센터</td><td>sen-teo</td><td>C位</td><td>松河咆哮大C</td></tr>
+      <tr><td class="korean-text">비주얼</td><td>bi-ju-eol</td><td>Visual/门面</td><td>松河门面担当</td></tr>
+      <tr><td class="korean-text">선배</td><td>seon-bae</td><td>前辈</td><td>EXO是前辈</td></tr>
+      <tr><td class="korean-text">춤</td><td>chum</td><td>舞蹈</td><td>松河超会跳</td></tr>
+      <tr><td class="korean-text">팬</td><td>paen</td><td>粉丝</td><td>就是你！</td></tr>
+      <tr><td class="korean-text">콘서트</td><td>kon-seo-teu</td><td>演唱会</td><td>SMTOWN</td></tr>
+    </table>
+  </div>
+
+  <div class="section-title">💬 对松河说的 12 句 Fanmeeting 必备句型</div>
+
+  <div class="sentence-card">
+    <div class="sentence-kr">안녕하세요, 저는 ○○이에요</div>
+    <div class="sentence-cn">你好，我是○○</div>
+    <span class="sentence-tag">自我介绍</span>
+  </div>
+  <div class="sentence-card">
+    <div class="sentence-kr">송하 오빠, 정말 보고 싶었어요</div>
+    <div class="sentence-cn">松河哥哥，真的好想你</div>
+    <span class="sentence-tag">见面时</span>
+  </div>
+  <div class="sentence-card">
+    <div class="sentence-kr">항상 응원할게요</div>
+    <div class="sentence-cn">会一直应援你的</div>
+    <span class="sentence-tag">表达支持</span>
+  </div>
+  <div class="sentence-card">
+    <div class="sentence-kr">사랑해요, 송하 오빠</div>
+    <div class="sentence-cn">爱你，松河哥哥</div>
+    <span class="sentence-tag">随时随地</span>
+  </div>
+  <div class="sentence-card">
+    <div class="sentence-kr">오늘 무대 정말 멋있었어요</div>
+    <div class="sentence-cn">今天的舞台真的很帅</div>
+    <span class="sentence-tag">夸奖表演</span>
+  </div>
+  <div class="sentence-card">
+    <div class="sentence-kr">노래 정말 좋았어요</div>
+    <div class="sentence-cn">歌真的很好听</div>
+    <span class="sentence-tag">夸奖歌曲</span>
+  </div>
+  <div class="sentence-card">
+    <div class="sentence-kr">건강하세요</div>
+    <div class="sentence-cn">请保重身体</div>
+    <span class="sentence-tag">关心松河</span>
+  </div>
+  <div class="sentence-card">
+    <div class="sentence-kr">다음에 또 만나요</div>
+    <div class="sentence-cn">下次再见</div>
+    <span class="sentence-tag">告别时</span>
+  </div>
+  <div class="sentence-card">
+    <div class="sentence-kr">사인해 주세요</div>
+    <div class="sentence-cn">请给我签名</div>
+    <span class="sentence-tag">签名环节</span>
+  </div>
+  <div class="sentence-card">
+    <div class="sentence-kr">데뷔 축하해요!</div>
+    <div class="sentence-cn">恭喜出道！</div>
+    <span class="sentence-tag">出道后必说</span>
+  </div>
+  <div class="sentence-card">
+    <div class="sentence-kr">춤 진짜 잘 추세요</div>
+    <div class="sentence-cn">舞跳得真好</div>
+    <span class="sentence-tag">夸舞蹈</span>
+  </div>
+  <div class="sentence-card">
+    <div class="sentence-kr">화이팅! 송하 오빠 최고!</div>
+    <div class="sentence-cn">加油！松河哥哥最棒！</div>
+    <span class="sentence-tag">应援时刻</span>
+  </div>
+
+  <div class="section-title">📝 基础语法速查</div>
+  <div class="card">
+    <table class="vocab-table">
+      <tr><th>语法</th><th>含义</th><th>松河例句</th></tr>
+      <tr><td class="korean-text">이에요/예요</td><td>是…</td><td>송하 오빠는 에이스예요</td></tr>
+      <tr><td class="korean-text">～하고 싶어요</td><td>想要…</td><td>만나고 싶었어요</td></tr>
+      <tr><td class="korean-text">～해 주세요</td><td>请…</td><td>사인해 주세요</td></tr>
+      <tr><td class="korean-text">～(으)ㄹ 거예요</td><td>将要…</td><td>항상 응원할 거예요</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ===== TOOLS TAB ===== -->
+<div class="tab-content" id="tab-tools">
+  
+  <div class="section-title">📱 通勤必备 APP</div>
+  <div class="app-grid">
+    <div class="app-item">
+      <div class="app-icon">🦉</div>
+      <div class="app-name">Duolingo</div>
+      <div class="app-desc">四十音 + 基础词汇<br>游戏化，通勤刚好</div>
+    </div>
+    <div class="app-item">
+      <div class="app-icon">🦌</div>
+      <div class="app-name">鹿老师说外语</div>
+      <div class="app-desc">四十音 + 发音<br>中文界面，零基础友好</div>
+    </div>
+    <div class="app-item">
+      <div class="app-icon">🃏</div>
+      <div class="app-name">Anki / Quizlet</div>
+      <div class="app-desc">松河主题闪卡<br>配照片背单词</div>
+    </div>
+    <div class="app-item">
+      <div class="app-icon">📖</div>
+      <div class="app-name">PAPAGO</div>
+      <div class="app-desc">随时查词翻译<br>韩语最权威</div>
+    </div>
+    <div class="app-item">
+      <div class="app-icon">🎯</div>
+      <div class="app-name">Catch It Korean</div>
+      <div class="app-desc">短句跟读<br>每天5分钟</div>
+    </div>
+    <div class="app-item">
+      <div class="app-icon">📚</div>
+      <div class="app-name">Naver 词典</div>
+      <div class="app-desc">最全韩语词典<br>例句丰富</div>
+    </div>
+  </div>
+
+  <div class="section-title">💡 松河饭专属学习秘诀</div>
+  <div class="card">
+    <div class="tip-box purple" style="margin-bottom:10px">
+      <h4>💖 松河就是你的韩语老师</h4>
+      <p>每学一个新词，想想松河什么时候会说这个词</p>
+    </div>
+    <div class="tip-box green" style="margin-bottom:10px">
+      <h4>🎯 终极画面</h4>
+      <p>闭眼想象 — Fanmeeting 上，松河对你说了一句话，而你，听懂了！脸上露出了笑容，松河看到你的反应也笑了</p>
+    </div>
+    <div class="tip-box" style="margin-bottom:10px">
+      <h4>📊 直拍计数法</h4>
+      <p>每看一个松河直拍，试着多读懂一个韩文标题/评论</p>
+    </div>
+    <div class="tip-box purple" style="margin-bottom:10px">
+      <h4>👥 找同担搭子</h4>
+      <p>和松河的其他粉丝一起学韩语打卡，互相分享新词</p>
+    </div>
+    <div class="tip-box green" style="margin-bottom:10px">
+      <h4>🏆 每周小奖励</h4>
+      <p>完成一周学习 → 奖励自己看新物料/入手小周边</p>
+    </div>
+    <div class="tip-box" style="margin-bottom:10px">
+      <h4>😌 记住</h4>
+      <p>听不懂是正常的，能在 FM 上听懂松河说的"사랑해요"那一刻就值了</p>
+    </div>
+    <div class="tip-box purple">
+      <h4>🔥 出道在即</h4>
+      <p>SMTR25 预计 2026 年出道，赶在出道前学好韩语，以后看综艺/直播不用等翻译！</p>
+    </div>
+  </div>
+
+  <div class="section-title">🎵 推荐歌词学习曲目</div>
+  <div class="card">
+    <table class="vocab-table">
+      <tr><th>歌曲</th><th>说明</th><th>学习价值</th></tr>
+      <tr><td>EXO《咆哮 / 으르렁》</td><td>松河致敬舞台经典</td><td>歌词简单重复，适合入门</td></tr>
+      <tr><td>EXO《Love Shot》</td><td>SM 经典曲目</td><td>歌词朗朗上口</td></tr>
+      <tr><td>SHINee《Lucifer》</td><td>松河热门直拍曲目</td><td>节奏感强，副歌好记</td></tr>
+    </table>
+  </div>
+
+  <div class="section-title">📈 一个月预期成果</div>
+  <div class="card">
+    <div class="day-grid">
+      <div class="day-item" style="cursor:default;background:#E8F5E9">
+        <div style="font-size:18px">✅</div>
+        <div class="day-content">
+          <div class="day-label">四十音全部认读</div>
+          <div class="day-desc">看到松河写的韩文能念出来</div>
+        </div>
+      </div>
+      <div class="day-item" style="cursor:default;background:#E8F5E9">
+        <div style="font-size:18px">✅</div>
+        <div class="day-content">
+          <div class="day-label">50+ 高频词汇</div>
+          <div class="day-desc">听到 사랑해요 감사합니다 能秒懂</div>
+        </div>
+      </div>
+      <div class="day-item" style="cursor:default;background:#E8F5E9">
+        <div style="font-size:18px">✅</div>
+        <div class="day-content">
+          <div class="day-label">饭圈词汇全掌握</div>
+          <div class="day-desc">직캠 에이스 데뷔 追星必备</div>
+        </div>
+      </div>
+      <div class="day-item" style="cursor:default;background:#E8F5E9">
+        <div style="font-size:18px">✅</div>
+        <div class="day-content">
+          <div class="day-label">Fanmeeting 听力 30-50%</div>
+          <div class="day-desc">听懂基础互动（问候、感谢、简单聊天）</div>
+        </div>
+      </div>
+      <div class="day-item" style="cursor:default;background:#E8F5E9">
+        <div style="font-size:18px">✅</div>
+        <div class="day-content">
+          <div class="day-label">12+ 句完整韩语</div>
+          <div class="day-desc">能对松河自我介绍、表白、求签名</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end content -->
+
+<!-- FAB: back to top -->
+<button class="fab" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="回到顶部">↑</button>
+
+<script>
+// ===== Tab switching =====
+function switchTab(tabId, btn) {
+  document.querySelectorAll('.tab-content').forEach(function(t) { t.classList.remove('active'); });
+  document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
+  var target = document.getElementById('tab-' + tabId);
+  if (target) target.classList.add('active');
+  if (btn) btn.classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+// ===== Week switching =====
+function switchWeek(week) {
+  // Switch to plan tab and scroll to corresponding week
+  var planBtn = document.querySelectorAll('.tab-btn')[1];
+  switchTab('plan', planBtn);
+  var weekTitles = document.querySelectorAll('#tab-plan .section-title');
+  if (weekTitles[week - 1]) {
+    setTimeout(function() {
+      weekTitles[week - 1].scrollIntoView({behavior: 'smooth', block: 'start'});
+    }, 100);
+  }
+}
+
+// ===== Checkbox toggling =====
+function toggleCheck(el) {
+  el.classList.toggle('checked');
+  saveProgress();
+  updateProgressBar();
+}
+
+function toggleChecklist(el) {
+  var cb = el.querySelector('input[type="checkbox"]');
+  cb.checked = !cb.checked;
+  el.classList.toggle('done', cb.checked);
+  saveProgress();
+}
+
+// ===== Progress tracking =====
+function updateProgressBar() {
+  var allItems = document.querySelectorAll('.day-item');
+  var checkedItems = document.querySelectorAll('.day-item.checked');
+  var total = allItems.length;
+  var done = checkedItems.length;
+  var pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressText').textContent = done + ' / ' + total + ' 项完成';
+
+  // Update week dots
+  var weekDots = document.querySelectorAll('.week-dot');
+  // Simple heuristic: mark weeks based on rough completion
+  var weekThresholds = [0.25, 0.5, 0.75, 1.0];
+  weekDots.forEach(function(dot, i) {
+    dot.classList.remove('completed', 'active');
+    if (pct / 100 >= weekThresholds[i]) {
+      dot.classList.add('completed');
+    } else if (i === 0 || pct / 100 >= weekThresholds[i] - 0.25) {
+      dot.classList.add('active');
+    }
+  });
+}
+
+// ===== Persistence =====
+function saveProgress() {
+  var state = {};
+  document.querySelectorAll('.day-item').forEach(function(el, i) {
+    state['day-' + i] = el.classList.contains('checked');
+  });
+  document.querySelectorAll('.checklist-item').forEach(function(el, i) {
+    state['check-' + i] = el.classList.contains('done');
+  });
+  try { localStorage.setItem('korean-study-progress', JSON.stringify(state)); } catch(e) {}
+}
+
+function loadProgress() {
+  try {
+    var state = JSON.parse(localStorage.getItem('korean-study-progress'));
+    if (!state) return;
+    document.querySelectorAll('.day-item').forEach(function(el, i) {
+      if (state['day-' + i]) el.classList.add('checked');
+    });
+    document.querySelectorAll('.checklist-item').forEach(function(el, i) {
+      if (state['check-' + i]) {
+        el.classList.add('done');
+        el.querySelector('input[type="checkbox"]').checked = true;
+      }
+    });
+    updateProgressBar();
+  } catch(e) {}
+}
+
+// ===== Today logic =====
+function updateToday() {
+  var startDate = new Date('2026-03-21');
+  var today = new Date();
+  var diffDays = Math.floor((today - startDate) / (1000 * 60 * 60 * 24));
+  var dayNum = Math.max(1, Math.min(30, diffDays + 1));
+  var weekNum = Math.ceil(dayNum / 7);
+
+  var banner = document.querySelector('.today-banner');
+  if (banner) {
+    var weekGoals = ['四十音入门', '收音 + 词汇', '基础语法 + 句型', '实战冲刺'];
+    var weekName = weekGoals[Math.min(weekNum - 1, 3)];
+    banner.querySelector('h3').textContent = 'Day ' + dayNum + ' · 第' + weekNum + '周 · ' + weekName;
+  }
+}
+
+// Init
+loadProgress();
+updateProgressBar();
+updateToday();
+</script>
+
+</body>
+</html>
